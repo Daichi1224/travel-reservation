@@ -1,0 +1,32 @@
+<h2>新規登録</h2>
+
+<%= form_with model: @room do |f| %>
+  <div class="field">
+    <%= f.label :image, "施設画像" %><br />
+    <%= f.file_field :image %>
+  </div>
+
+  <div class="field">
+    <%= f.label :name, "施設名" %><br />
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :introduction, "説明" %><br />
+    <%= f.text_area :introduction %>
+  </div>
+
+  <div class="field">
+    <%= f.label :price, "宿泊代金" %><br />
+    <%= f.number_field :price %>
+  </div>
+
+  <div class="field">
+    <%= f.label :address, "住所" %><br />
+    <%= f.text_field :address %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "登録する" %>
+  </div>
+<% end %>

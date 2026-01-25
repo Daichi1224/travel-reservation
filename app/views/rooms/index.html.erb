@@ -1,0 +1,55 @@
+<div class="position-relative overflow-hidden p-5 text-center bg-dark text-white shadow"
+     style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center; height: 500px;">
+  <div class="col-md-8 p-lg-5 mx-auto my-5">
+    <h1 class="display-3 fw-bold mb-4 text-shadow">JapanHacksで<br>最高の思い出を作ろう</h1>
+
+    <div class="card p-2 shadow border-0" style="background-color: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);">
+      <%= form_with url: root_path, method: :get, local: true, class: "d-flex gap-2" do |f| %>
+        <%= f.text_field :area, class: "form-control form-control-lg border-0", placeholder: "エリアを入力", value: params[:area] %>
+        <%= f.submit "検索", class: "btn btn-danger btn-lg px-5 fw-bold" %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <h3 class="fw-bold mb-4">おすすめのエリア</h3>
+  <div class="row row-cols-1 row-cols-md-4 g-4 mb-5">
+    <% [["東京", "tokyo"], ["大阪", "osaka"], ["京都", "kyoto"], ["札幌", "sapporo"]].each do |city_name, city_key| %>
+      <div class="col">
+        <%= link_to root_path(area: city_name), class: "text-decoration-none" do %>
+          <div class="card h-100 shadow-sm border-0 overflow-hidden hover-zoom">
+            <div class="bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center" style="height: 150px;">
+              <i class="bi bi-geo-alt-fill fs-1 text-primary"></i>
+            </div>
+            <div class="card-body text-center py-3">
+              <h5 class="card-title mb-0 text-dark fw-bold"><%= city_name %></h5>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <hr class="my-5">
+
+  <h3 class="fw-bold mb-4">
+    <% if params[:area].present? %>
+      「<%= params[:area] %>」の検索結果（<%= @count %>件）
+    <% else %>
+      すべての施設
+    <% end %>
+  </h3>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% if @rooms.any? %>
+      <%= render @rooms %>
+    <% else %>
+      <div class="col-12 text-center my-5">
+        <p class="text-muted fs-5">該当する施設が見つかりませんでした。</p>
+        <%= link_to "検索をリセットする", root_path, class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

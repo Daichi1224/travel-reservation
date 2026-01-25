@@ -1,0 +1,25 @@
+<h2>登録済み施設一覧</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>施設名</th>
+      <th>価格</th>
+      <th>更新日</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @rooms.each do |room| %>
+      <tr>
+        <td><%= room.name %></td>
+        <td><%= room.price %>円</td>
+        <td><%= room.updated_at.strftime('%Y/%m/%d') %></td>
+        <td>
+          <%= link_to "詳細", room_path(room) %> |
+          <%= link_to "編集", edit_room_path(room) %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

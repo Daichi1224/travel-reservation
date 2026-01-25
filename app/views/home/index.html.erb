@@ -1,0 +1,36 @@
+<div class="top-hero">
+  <h1>宿泊予約サイト</h1>
+  <%= form_with url: rooms_path, method: :get, local: true do |f| %>
+    <%= f.text_field :area, placeholder: "エリア（東京、大阪など）" %>
+    <%= f.submit "検索" %>
+  <% end %>
+</div>
+
+<section class="area-section">
+  <h2>人気のエリアから探す</h2>
+  <div class="area-links">
+    <div class="area-item">
+      <%= link_to rooms_path(area: "東京") do %>
+        <h3>東京</h3>
+        <% end %>
+    </div>
+
+    <div class="area-item">
+      <%= link_to rooms_path(area: "大阪") do %>
+        <h3>大阪</h3>
+      <% end %>
+    </div>
+
+    <div class="area-item">
+      <%= link_to rooms_path(area: "京都") do %>
+        <h3>京都</h3>
+      <% end %>
+    </div>
+
+    <div class="area-item">
+      <%= link_to rooms_path(area: "札幌") do %>
+        <h3>札幌</h3>
+      <% end %>
+    </div>
+  </div>
+</section>

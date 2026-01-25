@@ -1,0 +1,22 @@
+<h1>予約詳細</h1>
+
+<p>施設名：<%= @reservation.room.name %></p>
+<p>チェックイン：<%= @reservation.start_date %></p>
+<p>チェックアウト：<%= @reservation.end_date %></p>
+<p>人数：<%= @reservation.count %> 名</p>
+<p><strong>合計金額：<%= @reservation.total_price %> 円</strong></p>
+<div style="
+    display: inline-block;
+    background-color: #fff3e0; /* 優しいオレンジの背景 */
+    color: #e65100;           /* 濃いめのオレンジの文字色 */
+    border: 1px solid #ffcc80; /* 枠線もオレンジ系に */
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: sans-serif;
+">
+    素敵な時間をお過ごしください♪
+</div>
+<br>
+<br>
+
+<%= link_to "トップページへ", root_path %>

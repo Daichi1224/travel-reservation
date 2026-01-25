@@ -1,0 +1,32 @@
+<h2>予約済み一覧</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>施設画像</th>
+      <th>施設名</th>
+      <th>予約内容</th>
+      <th>合計料金</th>
+      <th>予約日</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @reservations.each do |res| %>
+      <tr>
+        <td>
+          <% if res.room.image.attached? %>
+            <%= image_tag res.room.image, size: "100x60" %>
+          <% end %>
+        </td>
+        <td><%= link_to res.room.name, room_path(res.room) %></td>
+        <td>
+          <%= res.start_date %> 〜 <%= res.end_date %><br>
+          (人数: <%= res.count %>名)
+        </td>
+        <td><%= res.total_price %>円</td>
+        <td><%= res.created_at.strftime('%Y/%m/%d %H:%M') %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
