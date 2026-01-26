@@ -6,7 +6,7 @@ Rails.application.routes.draw do
 
   resources :rooms do
     collection do
-      get 'own' => 'rooms#own_rooms' # /rooms/own というURLになる
+      get 'own' => 'rooms#own_rooms'
     end
     resources :reservations, only: [:create]
   end

@@ -16,6 +16,7 @@ class RoomsController < ApplicationController
 
   def show
     @room = Room.find(params[:id])
+    @reservation = Reservation.new
   end
 
   def index
@@ -47,6 +48,16 @@ class RoomsController < ApplicationController
       redirect_to @room, notice: "施設情報を更新しました"
     else
       render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @room = current_user.rooms.find_by(id: params[:id])
+    if @room
+      @room.destroy
+      redirect_to own_rooms_path, notice: "施設を削除しました。", status: :see_other
+    else
+      redirect_to own_rooms_path, alert: "削除する権限がないか、施設が見つかりませんでした。"
     end
   end
 

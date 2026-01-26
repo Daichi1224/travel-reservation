@@ -2,6 +2,7 @@
 <html>
   <head>
     <title>JapanHacks</title>
+    <%= favicon_link_tag 'logo.png' %>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -44,8 +45,12 @@
                   </ul>
                 </li>
               <% else %>
-                <li class="nav-item"><%= link_to "ログイン", new_user_session_path, class: "nav-link" %></li>
-                <li class="nav-item ms-2"><%= link_to "新規登録", new_user_registration_path, class: "btn btn-primary btn-sm px-3" %></li>
+                <li class="nav-item">
+                  <%= link_to "ログイン", new_user_session_path, class: "btn btn-sm px-4 fw-bold shadow-sm", style: "background-color: #a2d2a2; color: white;" %>
+                </li>
+                <li class="nav-item ms-2">
+                  <%= link_to "新規登録", new_user_registration_path, class: "btn btn-danger btn-sm px-4 fw-bold shadow-sm" %>
+                </li>
               <% end %>
             </ul>
           </div>
@@ -53,7 +58,7 @@
       </nav>
     </header>
 
-    <main class="container mt-5 pt-3"> <%# mt-5: 上に大きな余白, pt-3: 内側に少し余白 %>
+    <main class="container mt-5 pt-3">
       <% flash.each do |message_type, message| %>
         <div class="alert alert-<%= message_type == 'notice' ? 'success' : 'danger' %> shadow-sm border-0">
           <%= message %>

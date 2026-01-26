@@ -7,18 +7,30 @@ ja:
         password: "パスワード"
         password_confirmation: "パスワード（確認用）"
         introduction: "自己紹介"
+      room:
+        name: "施設名"
+        address: "住所"
+        introduction: "説明"
+        price: "宿泊代金"
+        image: "施設画像"
+      reservation:
+        start_date: "チェックイン"
+        end_date: "チェックアウト"
+        count: "人数"
     errors:
       messages:
         record_invalid: 'バリデーションに失敗しました: %{errors}'
+
   errors:
     format: "%{attribute}%{message}"
     messages:
-      blank: を入力してください
-      invalid: は不正な値です
-      taken: はすでに存在します
-      too_long: は%{count}文字以内で入力してください
-      too_short: は%{count}文字以上で入力してください
-      confirmation: と%{attribute}の入力が一致しません
+      blank: "を入力してください"
+      invalid: "は不正な値です"
+      taken: "はすでに存在します"
+      too_long: "は%{count}文字以内で入力してください"
+      too_short: "は%{count}文字以上で入力してください"
+      confirmation: "と%{attribute}の入力が一致しません"
+
   helpers:
     submit:
       create: "登録する"
@@ -26,17 +38,28 @@ ja:
       submit: "保存する"
 
   devise:
-    confirmations:
-      confirmed: "アカウントを登録しました。"
+    common:
+      links:
+        sign_up: "新規登録"
+        sign_in: "ログイン"
+        forgot_password: "パスワードを忘れた場合"
+    sessions:
+      signed_in: "ログインしました。"
+      signed_out: "ログアウトしました。"
+      already_signed_out: "ログアウトしました。"
     registrations:
       signed_up: "ようこそ！アカウント登録が完了しました。"
       updated: "アカウント情報を変更しました。"
       destroyed: "アカウントを削除しました。またのご利用をお待ちしております。"
-    sessions:
-      signed_in: "ログインしました。"
-      signed_out: "ログアウトしました。"
+    passwords:
+      send_instructions: "パスワードの再設定方法を記載したメールをお送りします。"
+      updated: "パスワードが正しく変更されました。"
+      send_paranoid_instructions: "ご登録がある場合、パスワード再設定のメールをお送りします。"
+    confirmations:
+      confirmed: "アカウントを登録しました。"
     failure:
       already_authenticated: "既にログインしています。"
-      unauthenticated: "ログインまたは登録が必要です。"
+      unauthenticated: "ログインまたは新規登録が必要です。"
       last_attempt: "パスワードを間違えています。あと1回でアカウントがロックされます。"
       not_found_in_database: "メールアドレスまたはパスワードが違います。"
+      invalid: "メールアドレスまたはパスワードが違います。"

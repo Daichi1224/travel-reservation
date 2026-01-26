@@ -1,36 +1,85 @@
 <div class="container my-5">
+  <div class="mb-4">
+    <h1 class="fw-bold mb-2"><%= @room.name %></h1>
+    <p class="text-muted"><i class="bi bi-geo-alt-fill text-danger"></i> <%= @room.address %></p>
+  </div>
+
   <div class="row">
     <div class="col-md-8">
-      <% if @room.image.attached? %>
-        <%= image_tag @room.image, class: "img-fluid rounded mb-4 shadow-sm w-100", style: "max-height: 400px; object-fit: cover;" %>
-      <% end %>
-      <h1 class="fw-bold"><%= @room.name %></h1>
-      <p class="text-muted"><i class="bi bi-geo-alt"></i> <%= @room.address %></p>
-      <hr>
-      <h5 class="fw-bold">施設説明</h5>
-      <p class="lh-lg"><%= @room.introduction %></p>
+      <div class="mb-4 rounded-4 shadow-sm overflow-hidden" style="height: 500px;">
+        <%= image_tag @room.display_image, class: "w-100 h-100", style: "object-fit: cover;" %>
+      </div>
+      <div class="mt-5 p-4 bg-white rounded-3 shadow-sm border">
+        <h4 class="fw-bold border-bottom pb-3 mb-3">この施設について</h4>
+        <p class="fs-5 text-dark" style="white-space: pre-wrap; line-height: 1.8;"><%= @room.introduction %></p>
+      </div>
     </div>
 
     <div class="col-md-4">
-      <div class="card shadow border-0 p-4 sticky-top" style="top: 80px;">
-        <h4 class="fw-bold mb-3">¥<%= number_with_delimiter(@room.price) %><span class="fs-6 fw-normal"> / 泊</span></h4>
-        <hr>
-        <%= form_with(model: [@room, Reservation.new], local: true) do |f| %>
-          <div class="mb-3">
-            <%= f.label :start_date, "チェックイン", class: "form-label small fw-bold" %>
-            <%= f.date_field :start_date, class: "form-control" %>
+      <div class="card shadow border-0 p-4 sticky-top" style="top: 100px; z-index: 10;">
+        <div class="d-flex justify-content-between align-items-center mb-4 text-dark">
+          <div>
+            <span class="fs-2 fw-bold text-danger">¥<%= number_with_delimiter(@room.price) %></span>
+            <span class="text-muted small"> / 泊</span>
           </div>
-          <div class="mb-3">
-            <%= f.label :end_date, "チェックアウト", class: "form-control small fw-bold" %>
-            <%= f.date_field :end_date, class: "form-control" %>
+        </div>
+
+        <hr class="mb-4">
+
+        <%= form_with model: [@room, @reservation || Reservation.new], local: true, id: "reservation-form" do |f| %>
+          <div class="mb-3 text-dark">
+            <%= f.label :start_date, "チェックイン", class: "form-label fw-bold small text-uppercase" %>
+            <%= f.date_field :start_date, class: "form-control form-control-lg", required: true %>
           </div>
-          <div class="mb-4">
-            <%= f.label :count, "人数", class: "form-label small fw-bold" %>
-            <%= f.number_field :count, class: "form-control", placeholder: "1" %>
+          <div class="mb-3 text-dark">
+            <%= f.label :end_date, "チェックアウト", class: "form-label fw-bold small text-uppercase" %>
+            <%= f.date_field :end_date, class: "form-control form-control-lg", required: true %>
           </div>
-          <%= f.submit "予約する", class: "btn btn-primary w-100 py-2 fw-bold" %>
+          <div class="mb-4 text-dark">
+            <%= f.label :count, "人数", class: "form-label fw-bold small text-uppercase" %>
+            <%= f.number_field :count, class: "form-control form-control-lg", min: 1, required: true %>
+          </div>
+
+          <% if user_signed_in? %>
+            <button type="button" class="btn btn-danger w-100 py-3 fw-bold fs-5 shadow" data-bs-toggle="modal" data-bs-target="#confirmReservationModal">
+              予約内容を確認する
+            </button>
+          <% else %>
+            <%= link_to "ログインして予約する", new_user_session_path, class: "btn btn-danger w-100 py-3 fw-bold fs-5 shadow text-decoration-none d-flex align-items-center justify-content-center" %>
+          <% end %>
         <% end %>
+
+        <div class="mt-4 text-center">
+          <p class="text-muted small mb-3">まだ請求は発生しません</p>
+
+          <%= link_to :back, class: "btn btn-outline-secondary w-100 py-2 fw-bold d-flex align-items-center justify-content-center" do %>
+            <i class="bi bi-arrow-left me-2"></i> 前のページに戻る
+          <% end %>
+        </div>
       </div>
     </div>
   </div>
 </div>
+
+<% if user_signed_in? %>
+  <div class="modal fade" id="confirmReservationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow text-dark">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title fw-bold">予約の最終確認</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body py-4 text-center">
+          <p class="fs-5 mb-0 font-weight-bold">この内容で予約を確定しますか？</p>
+          <p class="text-muted small mt-2">※予約完了後、確認画面へ移動します。</p>
+        </div>
+        <div class="modal-footer border-top-0 flex-column gap-2">
+          <button type="button" class="btn btn-danger w-100 py-2 fw-bold" onclick="document.getElementById('reservation-form').submit();">
+            予約を確定する
+          </button>
+          <button type="button" class="btn btn-outline-secondary w-100 py-2" data-bs-dismiss="modal">キャンセル</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
