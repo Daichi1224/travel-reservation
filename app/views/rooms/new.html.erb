@@ -1,0 +1,58 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="card-header bg-dark py-4 text-center">
+          <h2 class="fw-bold text-white mb-0">施設の新規登録</h2>
+          <p class="text-white-50 small mb-0 mt-2">あなたの素敵な空間を世界中に共有しましょう。</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <%= form_with model: @room, local: true, class: "needs-validation" do |f| %>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold">施設画像</label>
+              <div class="input-group">
+                <%= f.file_field :image, class: "form-control", id: "inputGroupFile02" %>
+              </div>
+              <div class="form-text mt-2 text-muted">
+                <i class="bi bi-info-circle me-1"></i> 外観や部屋の様子がわかる綺麗な写真を選びましょう
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :name, "施設名", class: "form-label fw-bold" %>
+              <%= f.text_field :name, class: "form-control form-control-lg", placeholder: "例：海の見えるプライベートコテージ", required: true %>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :introduction, "説明", class: "form-label fw-bold" %>
+              <%= f.text_area :introduction, class: "form-control", rows: 5, placeholder: "施設のこだわりや周辺環境について教えてください", required: true %>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :price, "宿泊代金 (1泊当たり)", class: "form-label fw-bold" %>
+              <div class="input-group">
+                <span class="input-group-text bg-light fw-bold">¥</span>
+                <%= f.number_field :price, class: "form-control form-control-lg", placeholder: "5000", min: 0, required: true %>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :address, "住所", class: "form-label fw-bold" %>
+              <%= f.text_field :address, class: "form-control form-control-lg", placeholder: "例：東京都新宿区西新宿1-1-1", required: true %>
+            </div>
+
+            <hr class="my-5">
+
+            <div class="d-grid gap-3">
+              <%= f.submit "施設を登録する", class: "btn btn-danger btn-lg fw-bold py-3 shadow-sm" %>
+              <%= link_to "キャンセル", root_path, class: "btn btn-link text-muted text-decoration-none" %>
+            </div>
+
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

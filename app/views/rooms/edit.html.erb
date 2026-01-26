@@ -1,0 +1,59 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="card-header bg-dark py-4 text-center">
+          <h2 class="fw-bold text-white mb-0">施設情報を編集</h2>
+          <p class="text-white-50 small mb-0 mt-2">現在の掲載内容を最新の状態に更新しましょう</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <%= form_with model: @room, local: true do |f| %>
+
+            <div class="mb-4 text-center">
+              <label class="form-label fw-bold d-block text-start">現在の施設画像</label>
+              <% if @room.image.attached? %>
+                <%= image_tag @room.image, class: "img-thumbnail rounded-3 mb-3", style: "max-height: 200px;" %>
+              <% else %>
+                <div class="bg-light rounded-3 mb-3 py-4 text-muted">画像は登録されていません</div>
+              <% end %>
+              <%= f.file_field :image, class: "form-control" %>
+              <div class="form-text text-start">新しい画像を選択すると差し替わります</div>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :name, "施設名", class: "form-label fw-bold" %>
+              <%= f.text_field :name, class: "form-control form-control-lg", placeholder: "施設名を入力", required: true %>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :introduction, "説明", class: "form-label fw-bold" %>
+              <%= f.text_area :introduction, class: "form-control", rows: 6, placeholder: "魅力的な説明を入力してください", required: true %>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :price, "宿泊代金 (1泊当たり)", class: "form-label fw-bold" %>
+              <div class="input-group">
+                <span class="input-group-text bg-light fw-bold">¥</span>
+                <%= f.number_field :price, class: "form-control form-control-lg", placeholder: "5000", min: 0, required: true %>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :address, "住所", class: "form-label fw-bold" %>
+              <%= f.text_field :address, class: "form-control form-control-lg", placeholder: "住所を入力", required: true %>
+            </div>
+
+            <hr class="my-5">
+
+            <div class="d-grid gap-3">
+              <%= f.submit "変更を保存する", class: "btn btn-danger btn-lg fw-bold py-3 shadow-sm" %>
+              <%= link_to "キャンセルして戻る", own_rooms_path, class: "btn btn-link text-muted text-decoration-none" %>
+            </div>
+
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

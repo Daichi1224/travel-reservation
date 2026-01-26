@@ -1,0 +1,105 @@
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+      <h1 class="fw-bold mb-1">登録済み一覧</h1>
+      <p class="text-muted small">あなたがオーナーとして登録している施設の一覧です</p>
+    </div>
+    <%= link_to new_room_path, class: "btn btn-danger fw-bold px-4 shadow-sm" do %>
+      <i class="bi bi-plus-lg me-1"></i> 新しく施設を登録する
+    <% end %>
+  </div>
+
+  <% if @rooms.any? %>
+    <div class="table-responsive bg-white shadow-sm rounded-4 p-3">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="bg-light">
+          <tr>
+            <th class="border-0 px-4 py-3">施設情報</th>
+            <th class="border-0 py-3">価格</th>
+            <th class="border-0 py-3">登録日</th>
+            <th class="border-0 px-4 py-3 text-end">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @rooms.each do |room| %>
+            <tr>
+              <td class="px-4 py-3">
+                <div class="d-flex align-items-center">
+                  <%= image_tag room.display_image, class: "img-fluid rounded shadow-sm me-3", style: "width: 100px; height: 60px; object-fit: cover;" %>
+                  <div class="overflow-hidden">
+                    <div class="fw-bold text-dark mb-1 text-truncate" style="max-width: 250px;"><%= room.name %></div>
+                    <div class="text-muted small text-truncate" style="max-width: 250px;">
+                      <i class="bi bi-geo-alt-fill text-danger me-1"></i><%= room.address %>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3">
+                <span class="fw-bold">¥<%= number_with_delimiter(room.price) %></span>
+                <span class="text-muted small"> / 泊</span>
+              </td>
+              <td class="py-3 text-muted small">
+                <%= room.created_at.strftime("%Y/%m/%d") %>
+              </td>
+              <td class="px-4 py-3 text-end">
+                <div class="btn-group shadow-sm">
+                  <%= link_to "詳細", room_path(room), class: "btn btn-outline-dark btn-sm px-3" %>
+                  <%= link_to "編集", edit_room_path(room), class: "btn btn-outline-dark btn-sm px-3" %>
+                  <button type="button" class="btn btn-outline-danger btn-sm px-3" data-bs-toggle="modal" data-bs-target="#deleteModal<%= room.id %>">
+                    削除
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <div class="modal fade" id="deleteModal<%= room.id %>" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow">
+                  <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body p-4 text-center text-dark">
+                    <div class="mb-3 text-danger fs-1">
+                      <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-4">施設を削除しますか？</h5>
+
+                    <div class="card bg-light border-0 mb-4 overflow-hidden">
+                      <div class="row g-0 align-items-center text-start">
+                        <div class="col-4">
+                          <% if room.image.attached? %>
+                            <%= image_tag room.image, class: "w-100 h-100", style: "object-fit: cover; min-height: 80px;" %>
+                          <% else %>
+                            <div class="bg-secondary d-flex align-items-center justify-content-center h-100" style="min-height: 80px;">
+                              <i class="bi bi-image text-white"></i>
+                            </div>
+                          <% end %>
+                        </div>
+                        <div class="col-8 p-3">
+                          <p class="fw-bold mb-1 small"><%= room.name %></p>
+                          <p class="text-danger mb-0 small">¥<%= number_with_delimiter(room.price) %> / 泊</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="text-muted small mb-0">この操作は取り消せません。</p>
+                  </div>
+                  <div class="modal-footer border-0 flex-column gap-2 p-4 pt-0">
+                    <%= button_to "削除を確定する", room_path(room), method: :delete, class: "btn btn-danger w-100 py-2 fw-bold" %>
+                    <button type="button" class="btn btn-outline-secondary w-100 py-2" data-bs-dismiss="modal">キャンセル</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="text-center py-5 border rounded-4 bg-light">
+      <div class="display-1 text-muted mb-4"><i class="bi bi-building-add"></i></div>
+      <h3 class="fw-bold">登録した施設はまだありません</h3>
+      <%= link_to "最初の施設を登録する", new_room_path, class: "btn btn-danger btn-lg px-5 fw-bold" %>
+    </div>
+  <% end %>
+</div>
